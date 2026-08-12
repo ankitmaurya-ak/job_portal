@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card shadow">
+
+<div class="card-body">
+
+<h2>{{ job.title }}</h2>
+
+<h5>{{ job.company }}</h5>
+
+<p>{{ job.location }}</p>
+
+<p>{{ job.salary }}</p>
+
+<p>{{ job.description }}</p>
+
+<button
+id="applyBtn"
+class="btn btn-primary">
+
+Apply Now
+
+</button>
+
+<button
+id="saveBtn"
+class="btn btn-warning">
+
+Save Job
+
+</button>
+
+<div
+id="message"
+class="mt-3">
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+document
+.getElementById('applyBtn')
+.addEventListener('click',function(){
+
+fetch(
+'/jobs/{{ job.id }}/ajax-apply/'
+)
+
+.then(response=>response.json())
+
+.then(data=>{
+
+document
+.getElementById('message')
+.innerHTML=
+
+'<div class="alert alert-success">'+
+data.message+
+'</div>';
+
+})
+
+})
+
+
+document
+.getElementById('saveBtn')
+.addEventListener('click',function(){
+
+fetch(
+'/jobs/{{ job.id }}/save/'
+)
+
+.then(response=>response.json())
+
+.then(data=>{
+
+document
+.getElementById('message')
+.innerHTML=
+
+'<div class="alert alert-warning">'+
+'Job Saved Successfully'+
+'</div>';
+
+})
+
+})
+
+</script>
+
+{% endblock %}

@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row">
+
+<div class="col-md-3">
+
+<div class="card shadow">
+
+<div class="card-body text-center">
+
+<img src="{{ profile.profile_image.url }}"
+width="120"
+height="120"
+class="rounded-circle">
+
+<h4 class="mt-3">
+{{ request.user.username }}
+</h4>
+
+<p>{{ profile.location }}</p>
+
+<a href="{% url 'profile' %}"
+class="btn btn-primary">
+
+Edit Profile
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-9">
+
+<div class="row">
+
+<div class="col-md-4">
+
+<div class="card shadow border-0">
+
+<div class="card-body">
+
+<h2>{{ applied_jobs }}</h2>
+<p>Applied Jobs</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="card shadow border-0">
+
+<div class="card-body">
+
+<h2>{{ saved_jobs }}</h2>
+<p>Saved Jobs</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="card shadow border-0">
+
+<div class="card-body">
+
+<h2>5</h2>
+
+<p>Interviews</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="card mt-4 shadow">
+
+<div class="card-body">
+
+<h4>Skills</h4>
+
+<p>
+{{ profile.skills }}
+</p>
+
+<hr>
+
+<h4>About</h4>
+
+<p>
+{{ profile.bio }}
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container">
+
+<h2 class="mb-4">
+
+Recruiter Dashboard
+
+</h2>
+
+<div class="row">
+
+<div class="col-md-4">
+
+<div class="card shadow">
+
+<div class="card-body">
+
+<h1>12</h1>
+
+<p>Total Jobs Posted</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="card shadow">
+
+<div class="card-body">
+
+<h1>85</h1>
+
+<p>Total Applicants</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="card shadow">
+
+<div class="card-body">
+
+<h1>18</h1>
+
+<p>Shortlisted</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+<div class="card shadow mt-4">
+    <div class="card-body">
+
+        <h4>Analytics</h4>
+
+        <canvas id="jobChart"></canvas>
+
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+
+const ctx = document.getElementById('jobChart');
+
+new Chart(ctx, {
+
+    type: 'bar',
+
+    data: {
+
+        labels: ['Jobs Posted', 'Applicants'],
+
+        datasets: [{
+
+            label: 'Statistics',
+
+            data: [12, 85],
+
+            borderWidth: 1
+
+        }]
+
+    }
+
+});
+
+</script>
+{% endblock %}
